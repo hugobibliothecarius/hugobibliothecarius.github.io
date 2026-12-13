@@ -9,6 +9,6 @@ permalink: /projets/
 
 # Projets
 
-## Projets personnels
+## Personnels
 
 - [BALL x PIT Matchmaker’s Guide](/ballxpit_matchmaker_guide/) — guide non officiel des combinaisons de personnages du jeu vidéo BALL x PIT, en anglais

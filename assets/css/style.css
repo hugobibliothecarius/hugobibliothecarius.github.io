@@ -169,11 +169,6 @@ li { margin-bottom: .4rem; }
 
 strong { font-weight: 600; }
 
-em {
-  color: var(--texte-doux);
-  font-style: italic;
-}
-
 a {
   color: var(--accent);
   text-decoration: none;
@@ -181,6 +176,12 @@ a {
 
 a:hover,
 a:focus-visible { text-decoration: underline; }
+
+/* Dans le contenu, les liens sont soulignés : la couleur seule ne suffit pas à les distinguer du texte. */
+.page a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 
 a:focus-visible {
   outline: 2px solid var(--accent);
@@ -193,7 +194,7 @@ a:focus-visible {
 .competence {
   background: var(--fond-doux);
   border: 1px solid var(--bordure);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 1rem 1.15rem;
   margin-bottom: .85rem;
 }
