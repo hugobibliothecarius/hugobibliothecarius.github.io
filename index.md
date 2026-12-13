@@ -1,5 +1,7 @@
 ---
 layout: default
+lang: fr-CA
+ref: profil
 title: Hugo Bernier
 description: >-
   Hugo Bernier, bibliothécaire à l'expérience numérique en recherche à

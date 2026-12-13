@@ -11,8 +11,10 @@ Contenu repris de `Accueil_Publish.md`, l'ancienne page Obsidian Publish.
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.md` | Le contenu de la page Profil, en Markdown. **Avec `projets.md`, ce sont les deux seuls fichiers à modifier au quotidien.** |
+| `index.md` | Le contenu de la page Profil, en Markdown. **Avec `projets.md` et le dossier `en/`, ce sont les seuls fichiers à modifier au quotidien.** |
 | `projets.md` | Le contenu de la page Projets, en Markdown |
+| `en/index.md`, `en/projects.md` | Les mêmes pages en anglais. Chaque page anglaise a la même valeur de `ref` que sa page française, ce qui crée le lien de langue du bandeau |
+| `_data/langues.yml` | Les textes du gabarit dans chaque langue : onglets, bouton du thème, pied de page |
 | `_layouts/default.html` | Le gabarit HTML : métadonnées, bandeau avec les onglets et le bouton du thème, pied de page |
 | `assets/css/style.css` | Les styles. Thème clair ou sombre selon le réglage de l'appareil, ou selon le choix fait avec le bouton du bandeau |
 | `assets/hugo-bernier.jpg` | Le portrait |

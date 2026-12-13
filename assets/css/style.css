@@ -85,8 +85,8 @@ body {
   border-bottom-color: var(--onglet);
 }
 
-/* Bouton du thème : une lune dans le thème clair, un soleil dans le thème sombre. */
-#theme {
+/* Boutons du bandeau : la langue, puis le thème. */
+.icone {
   display: grid;
   place-items: center;
   width: 2rem;
@@ -99,14 +99,27 @@ body {
   cursor: pointer;
 }
 
-#theme:hover { background: var(--bordure); }
+.icone:hover {
+  background: var(--bordure);
+  text-decoration: none;
+}
 
-#theme:focus-visible {
+.icone:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-#theme svg { fill: currentColor; }
+.icone svg { fill: currentColor; }
+
+/* Le lien de langue : le code de l'autre langue, collé au bouton du thème. */
+.langue {
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.langue + .icone { margin-left: -.5rem; }
+
+/* Bouton du thème : une lune dans le thème clair, un soleil dans le thème sombre. */
 
 .soleil,
 :root[data-theme="sombre"] .lune { display: none; }

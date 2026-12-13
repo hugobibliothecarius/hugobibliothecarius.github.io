@@ -1,5 +1,7 @@
 ---
 layout: default
+lang: fr-CA
+ref: projets
 title: Projets
 description: >-
   Projets de Hugo Bernier, bibliothécaire à l'expérience numérique en

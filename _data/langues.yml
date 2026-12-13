@@ -1,0 +1,32 @@
+# Textes du gabarit, par langue. Les pages choisissent leur langue avec « lang »
+# dans leur en-tête, et se lient à leur traduction avec la même valeur de « ref ».
+
+fr-CA:
+  code: FR
+  nom: Français
+  locale: fr_CA
+  sections: Sections du site
+  profil:
+    titre: Profil
+    url: /
+  projets:
+    titre: Projets
+    url: /projets/
+  theme_clair: Passer au thème clair
+  theme_sombre: Passer au thème sombre
+  ville: Montréal
+
+en-CA:
+  code: EN
+  nom: English
+  locale: en_CA
+  sections: Site sections
+  profil:
+    titre: Profile
+    url: /en/
+  projets:
+    titre: Projects
+    url: /en/projects/
+  theme_clair: Switch to light theme
+  theme_sombre: Switch to dark theme
+  ville: Montreal
