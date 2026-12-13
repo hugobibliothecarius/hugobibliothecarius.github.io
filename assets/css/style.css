@@ -201,6 +201,10 @@ a:focus-visible {
 
 .competence p { margin: 0; }
 
+/* La devise, en gris après le nom de la compétence. */
+.competence p:first-child { color: var(--texte-doux); }
+.competence p:first-child strong { color: var(--texte); }
+
 /* L'énoncé, puis le paragraphe : une respiration entre les deux. */
 .competence p + p { margin-top: .7rem; }
 
