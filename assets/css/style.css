@@ -1,23 +1,20 @@
+/* Couleurs : la première valeur pour le thème clair, la seconde pour le thème sombre.
+   Le thème suit le réglage de l'appareil, sauf quand le visiteur en choisit un
+   avec le bouton du bandeau. */
 :root {
-  --fond: #ffffff;
-  --fond-doux: #f6f8fa;
-  --texte: #1f2328;
-  --texte-doux: #59636e;
-  --bordure: #d1d9e0;
-  --accent: #0969da;
+  color-scheme: light dark;
+  --fond: light-dark(#ffffff, #0d1117);
+  --fond-doux: light-dark(#f6f8fa, #151b23);
+  --texte: light-dark(#1f2328, #f0f6fc);
+  --texte-doux: light-dark(#59636e, #9198a1);
+  --bordure: light-dark(#d1d9e0, #3d444d);
+  --accent: light-dark(#0969da, #4493f8);
+  --onglet: light-dark(#fd8c73, #f78166);
   --mesure: 42rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #0d1117;
-    --fond-doux: #151b23;
-    --texte: #f0f6fc;
-    --texte-doux: #9198a1;
-    --bordure: #3d444d;
-    --accent: #4493f8;
-  }
-}
+:root[data-theme="clair"] { color-scheme: light; }
+:root[data-theme="sombre"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
@@ -36,10 +33,92 @@ body {
 .page {
   max-width: var(--mesure);
   margin: 0 auto;
-  padding: 3.5rem 1.25rem 1rem;
+  padding: 2.5rem 1.25rem 1rem;
 }
 
-/* --- EntÃªte ------------------------------------------------------ */
+/* --- Bandeau : nom, onglets, bouton du thème --------------------- */
+
+.bandeau {
+  background: var(--fond-doux);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.bandeau .rangee {
+  max-width: var(--mesure);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+}
+
+.nom {
+  margin-right: auto;
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* Onglets : la page affichée est soulignée. */
+.onglets {
+  display: flex;
+  gap: .5rem;
+  align-self: stretch;
+}
+
+.onglets a {
+  display: flex;
+  align-items: center;
+  padding: 0 .5rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--texte);
+}
+
+.onglets a:hover {
+  text-decoration: none;
+  border-bottom-color: var(--bordure);
+}
+
+.onglets a[aria-current="page"] {
+  font-weight: 600;
+  border-bottom-color: var(--onglet);
+}
+
+/* Bouton du thème : une lune dans le thème clair, un soleil dans le thème sombre. */
+#theme {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+#theme:hover { background: var(--bordure); }
+
+#theme:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#theme svg { fill: currentColor; }
+
+.soleil,
+:root[data-theme="sombre"] .lune { display: none; }
+
+:root[data-theme="sombre"] .soleil { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) .lune { display: none; }
+  :root:not([data-theme="clair"]) .soleil { display: block; }
+}
+
+/* --- En-tête du profil ------------------------------------------- */
 
 /* La photo telle quelle : aucun recadrage, aucun arrondi. */
 .portrait {
@@ -76,6 +155,9 @@ h2 {
   letter-spacing: -.005em;
 }
 
+/* Une section qui suit directement le titre de la page. */
+h1 + h2 { margin-top: 1.75rem; }
+
 p { margin: 0 0 1rem; }
 
 ul {
@@ -106,7 +188,7 @@ a:focus-visible {
   border-radius: 3px;
 }
 
-/* --- CompÃ©tences ------------------------------------------------- */
+/* --- Compétences ------------------------------------------------- */
 
 .competence {
   background: var(--fond-doux);
@@ -118,7 +200,7 @@ a:focus-visible {
 
 .competence p { margin: 0; }
 
-/* L'Ã©noncÃ©, puis le paragraphe : une respiration entre les deux. */
+/* L'énoncé, puis le paragraphe : une respiration entre les deux. */
 .competence p + p { margin-top: .7rem; }
 
 /* --- Pied -------------------------------------------------------- */
@@ -134,10 +216,11 @@ a:focus-visible {
 
 .pied p { margin: 0; }
 
-/* --- Petits Ã©crans ----------------------------------------------- */
+/* --- Petits écrans ----------------------------------------------- */
 
 @media (max-width: 34rem) {
-  .page { padding-top: 2.25rem; }
+  .page { padding-top: 2rem; }
+  .bandeau .rangee { gap: .5rem; }
   .portrait { width: 150px; }
   h1 { font-size: 1.5rem; }
 }

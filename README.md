@@ -11,9 +11,10 @@ Contenu repris de `Accueil_Publish.md`, l'ancienne page Obsidian Publish.
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.md` | Le contenu de la page, en Markdown. **C'est le seul fichier à modifier au quotidien.** |
-| `_layouts/default.html` | Le gabarit HTML : métadonnées, titre, pied de page |
-| `assets/css/style.css` | Les styles. Clair et sombre selon le réglage du visiteur |
+| `index.md` | Le contenu de la page Profil, en Markdown. **Avec `projets.md`, ce sont les deux seuls fichiers à modifier au quotidien.** |
+| `projets.md` | Le contenu de la page Projets, en Markdown |
+| `_layouts/default.html` | Le gabarit HTML : métadonnées, bandeau avec les onglets et le bouton du thème, pied de page |
+| `assets/css/style.css` | Les styles. Thème clair ou sombre selon le réglage de l'appareil, ou selon le choix fait avec le bouton du bandeau |
 | `assets/hugo-bernier.jpg` | Le portrait |
 | `_config.yml` | Titre et description du site |
 | `CNAME` | Le domaine personnalisé |

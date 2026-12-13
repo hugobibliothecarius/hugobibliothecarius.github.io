@@ -3,25 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | default: site.title }}</title>
+<title>{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
 <meta name="description" content="{{ page.description | default: site.description }}">
 
-<meta property="og:type" content="profile">
+<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
 <meta property="og:title" content="{{ page.title | default: site.title }}">
 <meta property="og:description" content="{{ page.description | default: site.description }}">
 <meta property="og:locale" content="fr_CA">
-{% if site.url %}<meta property="og:url" content="{{ site.url }}">{% endif %}
+<meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta name="twitter:card" content="summary">
 
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<script>
+  // Thème : le choix conservé dans le navigateur, sinon le réglage de l'appareil.
+  // Ce script est dans l'en-tête pour que la page s'affiche tout de suite dans le bon thème.
+  const CLE_THEME = "hugobernier_theme";
+  try {
+    const choix = localStorage.getItem(CLE_THEME);
+    if (choix) document.documentElement.dataset.theme = choix;
+  } catch {}
+</script>
 </head>
 <body>
+  <header class="bandeau">
+    <div class="rangee">
+      <a class="nom" href="{{ '/' | relative_url }}">Hugo Bernier</a>
+      <nav class="onglets" aria-label="Sections du site">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Profil</a>
+        <a href="{{ '/projets/' | relative_url }}"{% if page.url == '/projets/' %} aria-current="page"{% endif %}>Projets</a>
+      </nav>
+      <button type="button" id="theme">
+        <svg class="lune" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"/></svg>
+        <svg class="soleil" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"/></svg>
+      </button>
+    </div>
+  </header>
   <main class="page">
     {{ content }}
   </main>
   <footer class="pied">
     <p>© {{ 'now' | date: "%Y" }} Hugo Bernier · Montréal</p>
   </footer>
+<script>
+  // Bouton du thème : un clic choisit le thème contraire de celui qui est affiché.
+  const systemeSombre = window.matchMedia("(prefers-color-scheme: dark)");
+  const boutonTheme = document.getElementById("theme");
+  function estSombre() {
+    const choix = document.documentElement.dataset.theme;
+    return choix ? choix === "sombre" : systemeSombre.matches;
+  }
+  function nommerBouton() {
+    const libelle = estSombre() ? "Passer au thème clair" : "Passer au thème sombre";
+    boutonTheme.title = libelle;
+    boutonTheme.setAttribute("aria-label", libelle);
+  }
+  boutonTheme.addEventListener("click", () => {
+    const suivant = estSombre() ? "clair" : "sombre";
+    document.documentElement.dataset.theme = suivant;
+    try { localStorage.setItem(CLE_THEME, suivant); } catch {}
+    nommerBouton();
+  });
+  systemeSombre.addEventListener("change", nommerBouton);
+  nommerBouton();
+</script>
 </body>
 </html>

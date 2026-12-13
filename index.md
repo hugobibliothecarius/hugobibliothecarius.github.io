@@ -58,7 +58,3 @@ Ma mission : éclairer les nuances et lever les ambiguïtés de ce qui se dérob
 - Baccalauréat en histoire, Université du Québec à Montréal, 2019
 
 Langues : français et anglais
-
-## Projets personnels
-
-- [BALL x PIT Matchmaker’s Guide](/ballxpit_matchmaker_guide/) — guide non officiel des combinaisons de personnages du jeu vidéo BALL x PIT, en anglais
